@@ -189,13 +189,22 @@
   .knopf {
     display: inline-block; padding: 0.85rem 1.9rem; border-radius: 999px;
     text-decoration: none; font-weight: 700; font-size: 0.95rem;
-    background: var(--gold);
+    background: var(--blattgruen);
     color: var(--tiefgruen);
     transition: transform 0.25s, box-shadow 0.25s;
   }
-  .knopf:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(240,180,41,0.35); }
+  .knopf:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(34,197,94,0.35); }
   .knopf.geist {
     background: transparent; border: 1px solid rgba(232,213,183,0.5); color: var(--creme);
+  }
+
+  /* ===== Palmblätter im Hero-Button ===== */
+  .knopf.palmen {
+    background-color: var(--gold);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Cpath d='M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z' fill='%230d2b1d' fill-opacity='0.35'/%3E%3C/svg%3E");
+    background-size: 26px auto;
+    background-repeat: repeat-x;
+    background-position: 12px center;
   }
 
   footer { text-align: center; padding: 2.4rem; color: rgba(232,213,183,0.5); font-size: 0.85rem; }
@@ -252,7 +261,7 @@
     <strong>betr­iebswirtschaftliches Verständnis</strong> und Kenntnisse in
     <strong>Python, SQL und Tableau</strong> um Daten auszuwerten und zu visualisieren.
   </p>
-  <a href="#profil" class="knopf">Mein Profil entdecken</a>
+  <a href="#profil" class="knopf palmen">Mein Profil entdecken</a>
   <div class="scroll-hinweis">Scrollen <span class="pfeil"></span></div>
 </header>
 
