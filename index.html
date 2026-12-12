@@ -9,7 +9,7 @@
 <style>
   /* ============================================
      IMMERSIVE ONE-PAGER – DSCHUNGEL-STIL
-     Passend zu Koawach: Kakao aus dem Regenwald
+     Passend zu koawach: Kakao aus dem Regenwald
      Alle Farben zentral hier anpassbar:
      ============================================ */
   :root {
@@ -188,17 +188,21 @@
     border: 1px solid rgba(240,180,41,0.25); border-radius: 18px;
     padding: 3rem 8%; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
   }
-  .kontakt-box h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.8rem; }
-  .kontakt-box p { color: var(--sand); margin-bottom: 2rem; }
+  .kontakt-titel {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.3;
+    margin-bottom: 2rem;
+    background: linear-gradient(120deg, var(--creme) 30%, var(--gold) 70%, var(--schoko));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .kontakt-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
   .knopf {
     display: inline-block; padding: 0.85rem 1.9rem; border-radius: 999px;
     text-decoration: none; font-weight: 700; font-size: 0.95rem;
-    background: linear-gradient(120deg, var(--blattgruen), var(--gold));
+    background: var(--gold);
     color: var(--tiefgruen);
     transition: transform 0.25s, box-shadow 0.25s;
   }
-  .knopf:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(34,197,94,0.35); }
+  .knopf:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(240,180,41,0.35); }
   .knopf.geist {
     background: transparent; border: 1px solid rgba(232,213,183,0.5); color: var(--creme);
   }
@@ -438,8 +442,7 @@
 <!-- ==================== KONTAKT ==================== -->
 <section id="kontakt">
   <div class="kontakt-box erscheint">
-    <h2>Lust, gemeinsam Dinge besser zu machen?</h2>
-    <p>Ich freue mich auf ein persönliches Gespräch – ob zu Daten, Auswertungen oder KI.</p>
+    <h2 class="kontakt-titel">Ich freue mich darauf, koawach bei einem persönlichen Gespräch kennenzulernen.</h2>
     <div class="kontakt-links">
       <a href="mailto:t.mesia@pm.me" class="knopf">✉️ t.mesia@pm.me</a>
       <a href="https://www.linkedin.com/in/teresa-mesia-8160041a2/" target="_blank" rel="noopener" class="knopf geist">LinkedIn-Profil</a>
@@ -448,7 +451,7 @@
 </section>
 
 <footer>
-  © 2026 Teresa Mesia Lozano &nbsp;|&nbsp; Erstellt für Koawach 🌿
+  © 2026 Teresa Mesia Lozano &nbsp;|&nbsp; Erstellt für koawach 🌿
 </footer>
 
 <script>
