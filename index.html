@@ -210,17 +210,19 @@
     transition: transform 0.25s, box-shadow 0.25s;
   }
   .knopf:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(34,197,94,0.35); }
-  .knopf.geist {
-    background: transparent; border: 1px solid rgba(232,213,183,0.5); color: var(--creme);
-  }
 
-  /* ===== Palmblätter im Hero-Button ===== */
+  /* ===== Palmblätter im Hero-Button =====
+     Zwei deutlich erkennbare Blätter: ein großes links, ein kleineres
+     (leicht gedreht) rechts - absichtlich nicht symmetrisch. */
   .knopf.palmen {
     background-color: var(--gold);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Cpath d='M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z' fill='%230d2b1d' fill-opacity='0.35'/%3E%3C/svg%3E");
-    background-size: 26px auto;
-    background-repeat: repeat-x;
-    background-position: 12px center;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Cpath d='M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z' fill='%230d2b1d' fill-opacity='0.6'/%3E%3Cpath d='M100 30 L 100 270 M100 60 C 70 80, 55 110, 50 140 M100 90 C 130 110, 145 140, 150 170 M100 130 C 72 150, 60 180, 55 210' stroke='%23f0b429' stroke-width='7' fill='none' stroke-opacity='0.55'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Cg transform='rotate(25 100 150)'%3E%3Cpath d='M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z' fill='%230d2b1d' fill-opacity='0.45'/%3E%3Cpath d='M100 30 L 100 270 M100 90 C 130 110, 145 140, 150 170' stroke='%23f0b429' stroke-width='9' fill='none' stroke-opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat;
+    background-position: left 14px center, right 14px center;
+    background-size: 34px auto, 22px auto;
+    padding: 0.85rem 3.2rem;
   }
 
   footer { text-align: center; padding: 2.4rem; color: rgba(232,213,183,0.5); font-size: 0.85rem; }
@@ -457,10 +459,10 @@
     <p class="news-status">Aktuelle Meldungen werden geladen …</p>
   </div>
   <p class="news-hinweis">
-    Dieser News-Bereich aktualisiert sich automatisch bei jedem Besuch. Die Meldungen
-    stammen von etablierten Nachrichtenquellen (z.B. Nachrichtenagenturen und
-    Wirtschaftsmagazine), gebündelt über den Google-News-Feed. Klick auf eine Meldung
-    öffnet den Originalartikel beim jeweiligen Medium.
+    Dieser News-Bereich aktualisiert sich automatisch bei jedem Besuch. Er versammelt
+    Meldungen zum Rohstoff Kakao – Preise, Ernten, Handel und Anbauländer – von
+    etablierten Nachrichtenquellen, gebündelt über den Google-News-Feed. Klick auf eine
+    Meldung öffnet den Originalartikel beim jeweiligen Medium.
   </p>
 </section>
 
@@ -470,7 +472,7 @@
     <h2 class="kontakt-titel">Ich freue mich darauf, koawach bei einem persönlichen Gespräch kennenzulernen.</h2>
     <div class="kontakt-links">
       <a href="mailto:t.mesia@pm.me" class="knopf">✉️ t.mesia@pm.me</a>
-      <a href="https://www.linkedin.com/in/teresa-mesia-8160041a2/" target="_blank" rel="noopener" class="knopf geist">LinkedIn-Profil</a>
+      <a href="https://www.linkedin.com/in/teresa-mesia-8160041a2/" target="_blank" rel="noopener" class="knopf">LinkedIn-Profil</a>
     </div>
   </div>
 </section>
@@ -503,18 +505,29 @@
     });
   }, { passive: true });
 
-  // ===== Kakao-News-Feed =====
-  // Holt bei jedem Seitenaufruf die aktuellen Kakao-Meldungen aus dem
-  // Google-News-RSS-Feed (erfordert keine Pflege und bleibt von selbst aktuell).
-  // rss2json wandelt den Feed für die Website in JSON um.
+  // ===== Kakao-News-Feed (Rohstoff Kakao) =====
+  // Die Suche ist auf den Rohstoff zugeschnitten (Preis, Ernte, Handel, Börse,
+  // Plantagen). Meldungen zu Mode, Trendfarben o.Ä. werden zusätzlich im
+  // Code herausgefiltert, damit der Feed thematisch sauber bleibt.
   async function ladeKakaoNews() {
     const container = document.getElementById("news-liste");
+
+    // Themenwörter, die eine Meldung haben muss (im Titel oder Beschreibung)
+    const rohstoffWoerter =
+      /preis|preise|rohstoff|ernte|ernten|handel|händler|börse|börsen|plantage|plantagen|anbau|anbaugebiet|ghana|ivory|côte|kôte|elfenbeinküste|kakao(haltiger|-) ?butter|kakaobohnen|kakaomasse|erzeuger|marktpreis|waren|futures|terminbörse|lieferketten?|nachfrage|ernteausfall|wetter|klima|regenwald|bauern|farmer/i;
+
+    // Ausschluss: Mode, Kosmetik, Trendfarben, Food-Rezepte mit "Kakao" als Zutat
+    const ausschlussWoerter =
+      /trendfarbe|farb(?:e|trend)|mode|outfit|nagel|smink|kosmetik|lippen|herbst|winter|frühling|sommer|styling|schminke|rezept|backen|kuchen|cookie|mousse|trinkschokolade|weihnachts|ostern|geschenk/i;
+
     const googleNewsRss =
-      "https://news.google.com/rss/search?q=kakao%20when:30d&hl=de&gl=DE&ceid=DE:de";
+      "https://news.google.com/rss/search?q=" +
+      encodeURIComponent("kakao (rohstoff OR preis OR preise OR ernte OR handel OR börse OR plantagen OR kakaobohnen) when:30d") +
+      "&hl=de&gl=DE&ceid=DE:de";
     const apiUrl =
       "https://api.rss2json.com/v1/api.json?rss_url=" +
       encodeURIComponent(googleNewsRss) +
-      "&count=6";
+      "&count=15";
 
     try {
       const antwort = await fetch(apiUrl);
@@ -522,12 +535,24 @@
 
       if (daten.status !== "ok" || !daten.items || daten.items.length === 0) {
         container.innerHTML =
-          '<p class="news-status">Aktuell sind keine neuen Kakao-Meldungen abrufbar.</p>';
+          '<p class="news-status">Aktuell sind keine neuen Meldungen zum Kakao-Markt abrufbar.</p>';
+        return;
+      }
+
+      // Filter: Rohstoff-Thema muss vorkommen, Mode/Lebensmittel-Rezepte fliegen raus
+      const gefiltert = daten.items.filter((meldung) => {
+        const text = (meldung.title + " " + (meldung.description || "")).toLowerCase();
+        return rohstoffWoerter.test(text) && !ausschlussWoerter.test(text);
+      }).slice(0, 6);
+
+      if (gefiltert.length === 0) {
+        container.innerHTML =
+          '<p class="news-status">Aktuell sind keine neuen Meldungen zum Kakao-Markt abrufbar.</p>';
         return;
       }
 
       container.innerHTML = "";
-      daten.items.forEach((meldung) => {
+      gefiltert.forEach((meldung) => {
         // Google News packt die Originalquelle ans Ende des Titels: "Titel - Quelle"
         let titel = meldung.title || "";
         let quelle = "";
@@ -536,7 +561,6 @@
           quelle = teile.pop().trim();
           titel = teile.join(" - ").trim();
         }
-        // Datum deutsch formatieren, z.B. "12. Dezember 2026"
         const datum = new Date(meldung.pubDate).toLocaleDateString("de-DE", {
           day: "numeric", month: "long", year: "numeric"
         });
