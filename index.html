@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Teresa Mesia Lozano – Betriebswirtin (B.A.) & Data Analystin. Immersive Bewerbungswebsite im Dschungel-Stil.">
+<title>Teresa Mesia Lozano | Business Intelligence &amp; Data Analytics</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<style>
+  /* ============================================
+     IMMERSIVE ONE-PAGER – DSCHUNGEL-STIL
+     Passend zu Koawach: Kakao aus dem Regenwald
+     Alle Farben zentral hier anpassbar:
+     ============================================ */
+  :root {
+    --tiefgruen: #0d2b1d;      /* Hintergrund dunkel */
+    --dschungel: #14532d;       /* Hauptgrün */
+    --blattgruen: #22c55e;      /* Leuchtendes Blattgrün */
+    --kakao: #7c4a21;           /* Kakao-Braun */
+    --schoko: #a1622b;          /* Helle Schokolade */
+    --creme: #fdf6e3;           /* Textfarbe hell */
+    --sand: #e8d5b7;            /* Sekundärtext */
+    --gold: #f0b429;            /* Akzent (Sonnenlicht) */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--tiefgruen);
+    color: var(--creme);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ===== Fixe Dschungel-Blätter im Hintergrund (Parallax) ===== */
+  .dschungel-hintergrund {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 70% -10%, rgba(240,180,41,0.10), transparent 60%),
+      linear-gradient(175deg, #0d2b1d 0%, #0a1f16 55%, #071710 100%);
+  }
+  .blatt {
+    position: fixed; z-index: -1; opacity: 0.13;
+    filter: drop-shadow(0 0 12px rgba(0,0,0,0.3));
+  }
+  .blatt-1 { top: -60px;  left: -80px; width: 420px; transform: rotate(15deg); }
+  .blatt-2 { bottom: -60px; right: -90px; width: 460px; transform: rotate(200deg); }
+  .blatt-3 { top: 40%; left: -120px; width: 320px; transform: rotate(65deg); opacity: 0.08; }
+  .blatt-4 { top: 8%; right: -100px; width: 340px; transform: rotate(-30deg); opacity: 0.09; }
+
+  /* ===== Navigation ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: center; gap: 1.6rem;
+    padding: 1rem 5%;
+    background: rgba(13, 43, 29, 0.82);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(240,180,41,0.15);
+  }
+  nav a {
+    color: var(--sand); text-decoration: none; font-size: 0.92rem;
+    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+    transition: color 0.25s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  /* ===== Hero – der Einstieg in den Dschungel ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 6rem 8% 4rem; position: relative;
+  }
+  .hero-badge {
+    background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.4);
+    color: var(--blattgruen); font-size: 0.8rem; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.45rem 1.1rem; border-radius: 999px;
+    margin-bottom: 1.8rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.15;
+    background: linear-gradient(120deg, var(--creme) 30%, var(--gold) 70%, var(--schoko));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero .name { display: block; font-size: 0.42em; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--sand); margin-top: 1rem; }
+  .hero p.untertitel {
+    max-width: 640px; margin: 1.8rem 0 2.6rem; font-size: 1.15rem; color: var(--sand);
+  }
+  .hero p.untertitel strong { color: var(--gold); }
+
+  .scroll-hinweis {
+    position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+    color: var(--sand); font-size: 0.85rem; letter-spacing: 0.1em;
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  }
+  .scroll-hinweis span.pfeil {
+    display: block; width: 22px; height: 22px;
+    border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    transform: rotate(-45deg);
+    animation: tauchen 1.8s ease-in-out infinite;
+  }
+  @keyframes tauchen { 0%,100% { transform: rotate(-45deg) translate(0,0); opacity: 0.4; }
+                       50% { transform: rotate(-45deg) translate(-6px,6px); opacity: 1; } }
+
+  /* ===== Abschnitte ===== */
+  section { max-width: 1050px; margin: 0 auto; padding: 5rem 8%; }
+  .abschnitt-titel { text-align: center; margin-bottom: 3rem; }
+  .abschnitt-titel h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem); color: var(--creme);
+    display: inline-block; position: relative; padding-bottom: 0.7rem;
+  }
+  .abschnitt-titel h2::after {
+    content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 90px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--blattgruen), var(--gold));
+  }
+  .abschnitt-titel .unterzeile { color: var(--sand); margin-top: 0.6rem; font-size: 0.98rem; }
+
+  /* ===== Über mich ===== */
+  .ueber-mich-karte {
+    background: rgba(20, 83, 45, 0.45);
+    border: 1px solid rgba(34,197,94,0.22);
+    border-radius: 18px; padding: 2.5rem;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .ueber-mich-karte p { margin-bottom: 1.1rem; color: #eaf3ea; }
+  .ueber-mich-karte p:last-child { margin-bottom: 0; }
+  .ueber-mich-karte strong { color: var(--gold); }
+  .fakten {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem; margin-top: 1.8rem; padding-top: 1.6rem;
+    border-top: 1px dashed rgba(232,213,183,0.25); list-style: none;
+  }
+  .fakten li {
+    background: rgba(13,43,29,0.6); border-radius: 12px; padding: 0.9rem 1rem;
+    font-size: 0.9rem; color: var(--sand);
+  }
+
+  /* ===== Kenntnisse als "Wachstums-Balken" ===== */
+  .kenntnisse-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem;
+  }
+  .kenntnis {
+    background: rgba(20, 83, 45, 0.45); border: 1px solid rgba(34,197,94,0.22);
+    border-radius: 16px; padding: 1.6rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .kenntnis:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
+  .kenntnis h3 { font-size: 1.05rem; color: var(--creme); margin-bottom: 0.9rem; }
+  .kenntnis .icon { font-size: 1.5rem; }
+  .wachstum { height: 9px; background: rgba(13,43,29,0.9); border-radius: 5px; overflow: hidden; }
+  .wachstum-fuellung {
+    height: 100%; width: 0; border-radius: 5px;
+    background: linear-gradient(90deg, var(--blattgruen), var(--gold));
+    transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .kenntnis p { font-size: 0.88rem; color: var(--sand); margin-top: 0.8rem; }
+
+  /* ===== Werdegang: Lianen-Zeitstrahl ===== */
+  .zeitstrahl { position: relative; padding: 0 0 0 2.4rem; list-style: none; }
+  .zeitstrahl::before {
+    content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 3px;
+    background: linear-gradient(180deg, var(--blattgruen), var(--gold), var(--kakao));
+    border-radius: 3px;
+  }
+  .station { position: relative; margin-bottom: 2.4rem; }
+  .station::before {
+    content: ""; position: absolute; left: -2.4rem; top: 4px;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--tiefgruen); border: 3px solid var(--gold);
+    box-shadow: 0 0 14px rgba(240,180,41,0.5);
+  }
+  .station .zeit {
+    font-size: 0.82rem; color: var(--gold); letter-spacing: 0.08em; font-weight: 700;
+  }
+  .station h3 { font-size: 1.15rem; color: var(--creme); margin: 0.2rem 0; }
+  .station .rolle { color: var(--blattgruen); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .station ul { color: var(--sand); font-size: 0.92rem; padding-left: 1.2rem; }
+  .station ul li { margin: 0.25rem 0; }
+
+  /* ===== Kontakt ===== */
+  .kontakt-box {
+    text-align: center; background: rgba(20, 83, 45, 0.45);
+    border: 1px solid rgba(240,180,41,0.25); border-radius: 18px;
+    padding: 3rem 8%; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .kontakt-box h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.8rem; }
+  .kontakt-box p { color: var(--sand); margin-bottom: 2rem; }
+  .kontakt-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .knopf {
+    display: inline-block; padding: 0.85rem 1.9rem; border-radius: 999px;
+    text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    background: linear-gradient(120deg, var(--blattgruen), var(--gold));
+    color: var(--tiefgruen);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .knopf:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(34,197,94,0.35); }
+  .knopf.geist {
+    background: transparent; border: 1px solid rgba(232,213,183,0.5); color: var(--creme);
+  }
+
+  footer { text-align: center; padding: 2.4rem; color: rgba(232,213,183,0.5); font-size: 0.85rem; }
+
+  /* ===== Immersiver Effekt: Einblenden beim Scrollen ===== */
+  .erscheint { opacity: 0; transform: translateY(42px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .erscheint.sichtbar { opacity: 1; transform: translateY(0); }
+  .verzoegert-1 { transition-delay: 0.12s; } .verzoegert-2 { transition-delay: 0.24s; }
+  .verzoegert-3 { transition-delay: 0.36s; } .verzoegert-4 { transition-delay: 0.48s; }
+
+  /* ===== Handy ===== */
+  @media (max-width: 640px) {
+    nav { gap: 0.9rem; flex-wrap: wrap; }
+    .ueber-mich-karte { padding: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Parallax-Dschungelblätter im Hintergrund ===== -->
+<div class="dschungel-hintergrund"></div>
+<svg class="blatt blatt-1" data-parallax="0.18" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <path d="M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z" fill="#22c55e"/>
+  <path d="M100 30 L 100 270 M100 60 C 70 80, 55 110, 50 140 M100 90 C 130 110, 145 140, 150 170 M100 130 C 72 150, 60 180, 55 210 M100 170 C 128 190, 140 215, 145 240" stroke="#0d2b1d" stroke-width="4" fill="none"/>
+</svg>
+<svg class="blatt blatt-2" data-parallax="0.14" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <path d="M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z" fill="#22c55e"/>
+  <path d="M100 30 L 100 270 M100 60 C 70 80, 55 110, 50 140 M100 90 C 130 110, 145 140, 150 170" stroke="#0d2b1d" stroke-width="4" fill="none"/>
+</svg>
+<svg class="blatt blatt-3" data-parallax="0.08" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <path d="M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z" fill="#22c55e"/>
+</svg>
+<svg class="blatt blatt-4" data-parallax="0.24" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <path d="M100 10 C 30 60, 15 160, 100 290 C 185 160, 170 60, 100 10 Z" fill="#22c55e"/>
+  <path d="M100 30 L 100 270 M100 60 C 70 80, 55 110, 50 140 M100 130 C 72 150, 60 180, 55 210" stroke="#0d2b1d" stroke-width="4" fill="none"/>
+</svg>
+
+<nav>
+  <a href="#profil">Profil</a>
+  <a href="#kenntnisse">Kenntnisse</a>
+  <a href="#werdegang">Werdegang</a>
+  <a href="#kontakt">Kontakt</a>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="hero-badge">🌿 Business Intelligence &bull; Data Analytics &bull; KI</div>
+  <h1>Daten sind mein Dschungel.<br>Ich bringe Licht hinein.
+    <span class="name">Teresa Mesia Lozano &nbsp;&bull;&nbsp; Berlin</span>
+  </h1>
+  <p class="untertitel">
+    Betriebswirtin (B.A.) und Data Analystin. Ich verbinde
+    <strong>betr­iebswirtschaftliches Verständnis</strong> mit
+    <strong>Datenanalyse in Python, SQL &amp; Tableau</strong> – und mit
+    <strong>KI-Tools</strong>, die Prozesse smarter machen.
+  </p>
+  <a href="#profil" class="knopf">Mein Profil entdecken</a>
+  <div class="scroll-hinweis">Scrollen <span class="pfeil"></span></div>
+</header>
+
+<!-- ==================== PROFIL ==================== -->
+<section id="profil">
+  <div class="abschnitt-titel erscheint">
+    <h2>Profil</h2>
+    <div class="unterzeile">Wo ich herkomme – und was mich auszeichnet</div>
+  </div>
+  <div class="ueber-mich-karte erscheint">
+    <p>
+      Als <strong>Betriebswirtin (B.A., Schwerpunkt Marketing &amp; Entrepreneurship)</strong>
+      habe ich in unterschiedlichsten Abteilungen gearbeitet: Vertrieb, Marketing,
+      Business Development, Projektmanagement und HR. In meiner Weiterbildung zur
+      <strong>Data Analystin (SPICED Academy)</strong> habe ich gelernt, Datenprojekte
+      eigenständig umzusetzen – von der Fragestellung über die Auswertung mit
+      <strong>Python, SQL und Pandas</strong> bis zur verständlichen Präsentation vor Stakeholdern.
+    </p>
+    <p>
+      In meiner Bachelorarbeit
+      <strong>„Die Auswirkungen von K.I. im Marketing"</strong> habe ich Einsatzmöglichkeiten
+      von KI analysiert – von Datenmanagement und Machine-Learning-Grundlagen bis zu den
+      organisatorischen Voraussetzungen, damit KI im Unternehmen wirklich ankommt.
+      KI-Tools nutze ich täglich: <strong>Diese Website habe ich mit KI-Unterstützung
+      selbst entwickelt.</strong>
+    </p>
+    <p>
+      Ich arbeite gerne mit vielen verschiedenen Teams, kommuniziere klar auf
+      <strong>Deutsch und Englisch</strong> und packe mit an, wenn Dinge besser werden sollen.
+    </p>
+    <ul class="fakten">
+      <li>📍 Berlin</li>
+      <li>🎓 Betriebswirtin (B.A.), HTW Berlin</li>
+      <li>📊 Data Analytics, SPICED Academy</li>
+      <li>🤖 Bachelorarbeit: KI im Marketing</li>
+      <li>🗣️ Deutsch (Muttersprache), Englisch (fließend)</li>
+      <li>✉️ t.mesia@pm.me</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== KENNTNISSE ==================== -->
+<section id="kenntnisse">
+  <div class="abschnitt-titel erscheint">
+    <h2>Kenntnisse</h2>
+    <div class="unterzeile">Was ich mitbringe – und wie es wächst</div>
+  </div>
+  <div class="kenntnisse-grid">
+    <div class="kenntnis erscheint verzoegert-1" data-wert="90">
+      <span class="icon">📊</span>
+      <h3>Datenanalyse &amp; Visualisierung</h3>
+      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
+      <p>Python (Pandas), SQL, Tableau – Dashboards von der Fragestellung bis zur Präsentation</p>
+    </div>
+    <div class="kenntnis erscheint verzoegert-2" data-wert="90">
+      <span class="icon">🤖</span>
+      <h3>KI-Tools</h3>
+      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
+      <p>Claude &amp; Co. im täglichen Einsatz – für Automatisierung und bessere Prozesse</p>
+    </div>
+    <div class="kenntnis erscheint verzoegert-3" data-wert="85">
+      <span class="icon">🧮</span>
+      <h3>Excel &amp; Google Sheets</h3>
+      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
+      <p>Strukturierte Auswertung komplexer Datenbestände, Pivot-Tabellen, Diagramme</p>
+    </div>
+    <div class="kenntnis erscheint verzoegert-4" data-wert="80">
+      <span class="icon">🌱</span>
+      <h3>Betriebswirtschaft</h3>
+      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
+      <p>Marketing, Vertrieb, Budgetplanung, Preis- &amp; Wettbewerbsanalysen</p>
+    </div>
+  </div>
+  <p class="unterzeile erscheint" style="text-align:center; color: var(--sand); margin-top: 1.6rem; font-size: 0.9rem;">
+    Ergänzend: CRM-Systeme &bull; Projektmanagement &bull; B2B- &amp; B2C-Kommunikation &bull; Stakeholder-Präsentationen
+  </p>
+</section>
+
+<!-- ==================== WERDEGANG ==================== -->
+<section id="werdegang">
+  <div class="abschnitt-titel erscheint">
+    <h2>Werdegang</h2>
+    <div class="unterzeile">Mein Weg durch den Dschungel – Station für Station</div>
+  </div>
+  <ul class="zeitstrahl">
+    <li class="station erscheint">
+      <span class="zeit">09/2025 – 02/2026</span>
+      <h3>SPICED Academy, Berlin</h3>
+      <div class="rolle">Data Analytics Trainee</div>
+      <ul>
+        <li>Datenanalyse und -aufbereitung mit <strong>Python, SQL und Pandas</strong>, inkl. statistischer Grundlagen</li>
+        <li>Erstellung von Datenvisualisierungen und interaktiven <strong>Dashboards in Tableau</strong></li>
+        <li>Datenanalyseprojekte eigenständig umgesetzt – von der Fragestellung bis zur finalen Präsentation</li>
+        <li>Fokus auf Stakeholder-Kommunikation: Erkenntnisse verständlich aufbereitet und Handlungsempfehlungen abgeleitet</li>
+      </ul>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">04/2025 – 07/2025</span>
+      <h3>Bachelorarbeit – „Die Auswirkungen von K.I. im Marketing"</h3>
+      <div class="rolle">HTW Berlin</div>
+      <ul>
+        <li>Analyse von KI-Einsatzmöglichkeiten, z.B. in der Marktforschung für eine optimierte Produktentwicklung</li>
+        <li>Datenschutz und Datenmanagement: Wie aus vorhandenen Daten nützliche Informationen werden</li>
+        <li>Machine-Learning-Grundlagen und organisatorische Voraussetzungen für die Implementierung in Unternehmen</li>
+        <li>Ethische und gesellschaftliche Herausforderungen thematisiert</li>
+      </ul>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">04/2025 – 05/2025</span>
+      <h3>Bevermann Sales</h3>
+      <div class="rolle">Praktikantin – Vertrieb KI-Softwarelösungen</div>
+      <ul>
+        <li>Tägliche Arbeit mit CRM-System: Pflege von Kundendaten und Dokumentation von Vertriebsprozessen</li>
+        <li>Selbstständige Analyse und Ansprache von B2B-Kontakten inkl. Identifikation von Entscheidern</li>
+        <li>Branchenrecherche zu Markt und Produkt</li>
+      </ul>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">01/2024 – 10/2024</span>
+      <h3>Le Jardin, Berlin</h3>
+      <div class="rolle">Sales &amp; Event Managerin</div>
+      <ul>
+        <li>Konzeption und Umsetzung von B2C- und B2B-Events mit bis zu 200 Gästen inkl. Budgetplanung und Vertragsverhandlungen</li>
+        <li>Projektleitung: Koordination von Team, Künstlern, Technikern, Sponsoren und Caterern</li>
+        <li>Eigeninitiierte Wettbewerbsanalyse zur Optimierung von Preisen und Positionierung</li>
+      </ul>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">11/2022 – 03/2023</span>
+      <h3>sonneco</h3>
+      <div class="rolle">Praktikantin – Vertrieb, Business Development &amp; HR</div>
+      <ul>
+        <li>B2B- &amp; B2G-Erstansprache im Vertrieb</li>
+        <li>Erste Schritte einer europaweiten Expansion: Gespräche mit Wirtschaftsvertretern aus Italien, der Schweiz und Belgien</li>
+      </ul>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">2017 – 2025</span>
+      <h3>Hochschule für Technik und Wirtschaft Berlin</h3>
+      <div class="rolle">Betriebswirtin (B.A.) – Marketing &amp; Entrepreneurship</div>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">2015 – 2017</span>
+      <h3>Victor-Klemperer-Kolleg</h3>
+      <div class="rolle">Fachhochschulreife – Wahlfächer Englisch &amp; Spanisch, Philosophie</div>
+    </li>
+  </ul>
+</section>
+
+<!-- ==================== KONTAKT ==================== -->
+<section id="kontakt">
+  <div class="kontakt-box erscheint">
+    <h2>Lust, gemeinsam Dinge besser zu machen?</h2>
+    <p>Ich freue mich auf ein persönliches Gespräch – ob zu Daten, Dashboards oder KI.</p>
+    <div class="kontakt-links">
+      <a href="mailto:t.mesia@pm.me" class="knopf">✉️ E-Mail schreiben</a>
+      <a href="https://github.com/1Teresa3" target="_blank" rel="noopener" class="knopf geist">GitHub-Profil</a>
+      <!-- TODO: Optional deinen LinkedIn-Link ergänzen -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Teresa Mesia Lozano &nbsp;|&nbsp; Erstellt mit HTML, CSS, JavaScript &amp; KI-Unterstützung 🌿
+</footer>
+
+<script>
+  // ===== Immersive Effekte =====
+
+  // 1) Einblende-Animation: Elemente erscheinen, wenn sie in den Blick scrollen
+  const beobachter = new IntersectionObserver((eintraege) => {
+    eintraege.forEach((eintrag) => {
+      if (eintrag.isIntersecting) {
+        eintrag.target.classList.add("sichtbar");
+        beobachter.unobserve(eintrag.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".erscheint").forEach((el) => beobachter.observe(el));
+
+  // 2) Kenntnis-Balken wachsen lassen, sobald sie sichtbar werden
+  const wachstumsBeobachter = new IntersectionObserver((eintraege) => {
+    eintraege.forEach((eintrag) => {
+      if (eintrag.isIntersecting) {
+        const fuellung = eintrag.target.querySelector(".wachstum-fuellung");
+        fuellung.style.width = eintrag.target.dataset.wert + "%";
+        wachstumsBeobachter.unobserve(eintrag.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll(".kenntnis").forEach((el) => wachstumsBeobachter.observe(el));
+
+  // 3) Parallax: Die Dschungelblätter bewegen sich langsamer als der Inhalt
+  const blaetter = document.querySelectorAll(".blatt");
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    blaetter.forEach((blatt) => {
+      const tempo = parseFloat(blatt.dataset.parallax || 0.15);
+      blatt.style.translate = "0 " + (y * tempo) + "px";
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
