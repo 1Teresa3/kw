@@ -117,7 +117,6 @@
     width: 90px; height: 3px; border-radius: 3px;
     background: linear-gradient(90deg, var(--blattgruen), var(--gold));
   }
-  .abschnitt-titel .unterzeile { color: var(--sand); margin-top: 0.6rem; font-size: 0.98rem; }
 
   /* ===== Über mich ===== */
   .ueber-mich-karte {
@@ -160,7 +159,7 @@
     border: 1px solid rgba(34,197,94,0.18);
   }
 
-  /* ===== Werdegang: Lianen-Zeitstrahl ===== */
+  /* ===== Ausbildung & Erfahrung: Lianen-Zeitstrahl ===== */
   .zeitstrahl { position: relative; padding: 0 0 0 2.4rem; list-style: none; }
   .zeitstrahl::before {
     content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 3px;
@@ -168,6 +167,7 @@
     border-radius: 3px;
   }
   .station { position: relative; margin-bottom: 2.4rem; }
+  .station:last-child { margin-bottom: 0; }
   .station::before {
     content: ""; position: absolute; left: -2.4rem; top: 4px;
     width: 15px; height: 15px; border-radius: 50%;
@@ -241,7 +241,8 @@
 <nav>
   <a href="#profil">Profil</a>
   <a href="#kenntnisse">Kenntnisse</a>
-  <a href="#werdegang">Werdegang</a>
+  <a href="#ausbildung">Ausbildung</a>
+  <a href="#erfahrung">Erfahrung</a>
   <a href="#kontakt">Kontakt</a>
 </nav>
 
@@ -346,73 +347,94 @@
   </div>
 </section>
 
-<!-- ==================== WERDEGANG ==================== -->
-<section id="werdegang">
+<!-- ==================== AUSBILDUNG ==================== -->
+<section id="ausbildung">
   <div class="abschnitt-titel erscheint">
-    <h2>Werdegang</h2>
-    <div class="unterzeile">Mein Weg durch den Dschungel – Station für Station</div>
+    <h2>Ausbildung</h2>
+  </div>
+  <ul class="zeitstrahl">
+    <li class="station erscheint">
+      <span class="zeit">2025 – 2026</span>
+      <h3>SPICED Academy</h3>
+      <div class="rolle">Data Analyst Trainee</div>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">2017 – 2025</span>
+      <h3>Hochschule für Technik und Wirtschaft Berlin</h3>
+      <div class="rolle">Bachelor of Arts – Schwerpunkt: Marketing &amp; Entrepreneurship</div>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">2015 – 2017</span>
+      <h3>Victor-Klemperer-Kolleg</h3>
+      <div class="rolle">Fachhochschulreife – Wahlfächer: Englisch &amp; Spanisch, Philosophie</div>
+    </li>
+    <li class="station erscheint">
+      <span class="zeit">2009 – 2013</span>
+      <h3>OSZ Ästhetik und Technik / Atelier Reisenweber</h3>
+      <div class="rolle">Gesellin im Friseurhandwerk – Auszubildende</div>
+    </li>
+  </ul>
+</section>
+
+<!-- ==================== ERFAHRUNG ==================== -->
+<section id="erfahrung">
+  <div class="abschnitt-titel erscheint">
+    <h2>Erfahrung</h2>
   </div>
   <ul class="zeitstrahl">
     <li class="station erscheint">
       <span class="zeit">09/2025 – 02/2026</span>
-      <h3>SPICED Academy, Berlin</h3>
+      <h3>SPICED Academy</h3>
       <div class="rolle">Data Analytics Trainee</div>
       <ul>
-        <li>Datenanalyse und -aufbereitung mit <strong>Python, SQL und Pandas</strong>, inkl. statistischer Grundlagen</li>
-        <li>Erstellung von Datenvisualisierungen und interaktiven <strong>Dashboards in Tableau</strong></li>
-        <li>Datenanalyseprojekte eigenständig umgesetzt – von der Fragestellung bis zur finalen Präsentation</li>
-        <li>Fokus auf Stakeholder-Kommunikation: Erkenntnisse verständlich aufbereitet und Handlungsempfehlungen abgeleitet</li>
+        <li>Datenanalyse und -aufbereitung mit Python, SQL und Pandas, inklusive statistischer Grundlagenrechnung</li>
+        <li>Erstellung von Datenvisualisierungen in Visual Studio Code, wie interaktive Dashboards in Tableau</li>
+        <li>Datenanalyseprojekte eigenständig umgesetzt, von der Fragestellung bis zur finalen Präsentation</li>
+        <li>Fokus auf Ergebnispräsentation und Stakeholder-Kommunikation. Erkenntnisse wurden verständlich aufbereitet, präsentiert und Handlungsempfehlungen abgeleitet und besprochen</li>
       </ul>
     </li>
     <li class="station erscheint">
       <span class="zeit">04/2025 – 07/2025</span>
-      <h3>Bachelorarbeit – „Die Auswirkungen von K.I. im Marketing"</h3>
-      <div class="rolle">HTW Berlin</div>
+      <h3>Verfassen der Bachelorarbeit – „Die Auswirkungen von K.I. im Marketing"</h3>
       <ul>
-        <li>Analyse von KI-Einsatzmöglichkeiten, z.B. in der Marktforschung für eine optimierte Produktentwicklung</li>
-        <li>Datenschutz und Datenmanagement: Wie aus vorhandenen Daten nützliche Informationen werden</li>
-        <li>Machine-Learning-Grundlagen und organisatorische Voraussetzungen für die Implementierung in Unternehmen</li>
-        <li>Ethische und gesellschaftliche Herausforderungen thematisiert</li>
+        <li>Analyse von Einsatzmöglichkeiten von K.I., z.B. in der Marktforschung für eine optimierte Produktentwicklung</li>
+        <li>Datenschutz und die Bedeutung von Datenmanagement, damit aus vorhandenen Daten nützliche Informationen gewonnen werden können</li>
+        <li>Grundlagen des Machine Learning erläutert</li>
+        <li>Organisatorische Voraussetzungen für die erfolgreiche Implementierung in Unternehmen</li>
+        <li>Gesellschaftliche Herausforderungen wie ethische Aspekte thematisiert</li>
       </ul>
     </li>
     <li class="station erscheint">
       <span class="zeit">04/2025 – 05/2025</span>
       <h3>Bevermann Sales</h3>
-      <div class="rolle">Praktikantin – Vertrieb KI-Softwarelösungen</div>
+      <div class="rolle">Praktikantin</div>
       <ul>
-        <li>Tägliche Arbeit mit CRM-System: Pflege von Kundendaten und Dokumentation von Vertriebsprozessen</li>
-        <li>Selbstständige Analyse und Ansprache von B2B-Kontakten inkl. Identifikation von Entscheidern</li>
-        <li>Branchenrecherche zu Markt und Produkt</li>
+        <li>Vertrieb innovativer K.I.-Softwarelösungen für verschiedene Branchen</li>
+        <li>Tägliche Arbeit mit CRM-System. Pflege von Kundendaten und Dokumentation von Vertriebsprozessen</li>
+        <li>Selbstständige Analyse und Ansprache von Kontakten im B2B-Bereich inkl. Identifikation von Entscheidern</li>
+        <li>Branchenrecherche zu Markt und Produkt (Asset-Management, Payroll-Management, Kreislaufwirtschaft)</li>
       </ul>
     </li>
     <li class="station erscheint">
       <span class="zeit">01/2024 – 10/2024</span>
-      <h3>Le Jardin, Berlin</h3>
+      <h3>Le Jardin</h3>
       <div class="rolle">Sales &amp; Event Managerin</div>
       <ul>
-        <li>Konzeption und Umsetzung von B2C- und B2B-Events mit bis zu 200 Gästen inkl. Budgetplanung und Vertragsverhandlungen</li>
-        <li>Projektleitung: Koordination von Team, Künstlern, Technikern, Sponsoren und Caterern</li>
+        <li>Konzeption und Umsetzung von B2C- und B2B-Events mit bis zu 200 Gästen inkl. Vertragsverhandlungen und Budgetplanung</li>
+        <li>Verantwortlich für Projektleitung, Koordination des internen Teams sowie externer Künstler, Techniker, Sponsoren und Caterer</li>
         <li>Eigeninitiierte Wettbewerbsanalyse zur Optimierung von Preisen und Positionierung</li>
+        <li>Planung und Assistenz bei der Produktion von multimedialem Content für Social Media und die Fachzeitschrift Gastivo</li>
       </ul>
     </li>
     <li class="station erscheint">
       <span class="zeit">11/2022 – 03/2023</span>
       <h3>sonneco</h3>
-      <div class="rolle">Praktikantin – Vertrieb, Business Development &amp; HR</div>
+      <div class="rolle">Praktikantin</div>
       <ul>
-        <li>B2B- &amp; B2G-Erstansprache im Vertrieb</li>
-        <li>Erste Schritte einer europaweiten Expansion: Gespräche mit Wirtschaftsvertretern aus Italien, der Schweiz und Belgien</li>
+        <li>Mitarbeit in den Departments Vertrieb, Business Development und Human Resources</li>
+        <li>Vertrieb mit Schwerpunkt Erstansprache (B2B &amp; B2G)</li>
+        <li>Einleitung erster Schritte für eine europaweite Expansion. Eigenständige Vorbereitung, Durchführung und Nachbereitung von Gesprächen mit Wirtschaftsvertretern aus Italien, der Schweiz und Belgien</li>
       </ul>
-    </li>
-    <li class="station erscheint">
-      <span class="zeit">2017 – 2025</span>
-      <h3>Hochschule für Technik und Wirtschaft Berlin</h3>
-      <div class="rolle">Betriebswirtin (B.A.) – Marketing &amp; Entrepreneurship</div>
-    </li>
-    <li class="station erscheint">
-      <span class="zeit">2015 – 2017</span>
-      <h3>Victor-Klemperer-Kolleg</h3>
-      <div class="rolle">Fachhochschulreife – Wahlfächer Englisch &amp; Spanisch, Philosophie</div>
     </li>
   </ul>
 </section>
@@ -430,7 +452,7 @@
 </section>
 
 <footer>
-  © 2026 Teresa Mesia Lozano &nbsp;|&nbsp; Erstellt mit HTML, CSS, JavaScript &amp; KI-Unterstützung 🌿
+  © 2026 Teresa Mesia Lozano &nbsp;|&nbsp; Erstellt für Koawach 🌿
 </footer>
 
 <script>
