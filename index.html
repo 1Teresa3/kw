@@ -140,7 +140,7 @@
     font-size: 0.9rem; color: var(--sand);
   }
 
-  /* ===== Kenntnisse als "Wachstums-Balken" ===== */
+  /* ===== Kenntnisse ===== */
   .kenntnisse-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem;
   }
@@ -150,15 +150,15 @@
     transition: transform 0.3s, box-shadow 0.3s;
   }
   .kenntnis:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
-  .kenntnis h3 { font-size: 1.05rem; color: var(--creme); margin-bottom: 0.9rem; }
-  .kenntnis .icon { font-size: 1.5rem; }
-  .wachstum { height: 9px; background: rgba(13,43,29,0.9); border-radius: 5px; overflow: hidden; }
-  .wachstum-fuellung {
-    height: 100%; width: 0; border-radius: 5px;
-    background: linear-gradient(90deg, var(--blattgruen), var(--gold));
-    transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  .kenntnis h3 { font-size: 1.05rem; color: var(--creme); margin-bottom: 0.6rem; }
+  .kenntnis .icon { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
+  .tool-liste { list-style: none; margin-top: 0.6rem; }
+  .tool-liste li {
+    padding: 0.45rem 0.9rem; margin-bottom: 0.45rem;
+    background: rgba(13,43,29,0.6); border-radius: 8px;
+    font-size: 0.92rem; color: var(--creme);
+    border: 1px solid rgba(34,197,94,0.18);
   }
-  .kenntnis p { font-size: 0.88rem; color: var(--sand); margin-top: 0.8rem; }
 
   /* ===== Werdegang: Lianen-Zeitstrahl ===== */
   .zeitstrahl { position: relative; padding: 0 0 0 2.4rem; list-style: none; }
@@ -306,32 +306,36 @@
 <section id="kenntnisse">
   <div class="abschnitt-titel erscheint">
     <h2>Kenntnisse</h2>
-    <div class="unterzeile">Was ich mitbringe – und wie es wächst</div>
+    <div class="unterzeile">Was ich mitbringe – und womit ich arbeite</div>
   </div>
   <div class="kenntnisse-grid">
-    <div class="kenntnis erscheint verzoegert-1" data-wert="75">
-      <span class="icon">📊</span>
-      <h3>Datenanalyse &amp; Visualisierung</h3>
-      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
-      <p>Python, SQL und Tableau – Datenprojekte von der Fragestellung bis zur Präsentation</p>
-    </div>
-    <div class="kenntnis erscheint verzoegert-2" data-wert="85">
+    <div class="kenntnis erscheint verzoegert-1">
       <span class="icon">🤖</span>
-      <h3>KI-Assistenten</h3>
-      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
-      <p>ChatGPT, Lumo, CoPilot &amp; Mistral im Arbeitsalltag – für Recherche, Aufbereitung und Automatisierung</p>
+      <h3>K.I.-Tools</h3>
+      <ul class="tool-liste">
+        <li>ChatGPT</li>
+        <li>Mistral</li>
+        <li>CoPilot</li>
+        <li>Lumo</li>
+      </ul>
     </div>
-    <div class="kenntnis erscheint verzoegert-3" data-wert="85">
-      <span class="icon">📋</span>
-      <h3>Google Workspace</h3>
-      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
-      <p>Sheets &amp; Co. für strukturierte Auswertungen und Zusammenarbeit in Teams</p>
+    <div class="kenntnis erscheint verzoegert-2">
+      <span class="icon">🧰</span>
+      <h3>Programme</h3>
+      <ul class="tool-liste">
+        <li>Visual Studio Code</li>
+        <li>Tableau</li>
+        <li>CRM-System</li>
+        <li>Google Sheets</li>
+      </ul>
     </div>
-    <div class="kenntnis erscheint verzoegert-4" data-wert="80">
-      <span class="icon">🌱</span>
-      <h3>Projektmanagement &amp; CRM</h3>
-      <div class="wachstum"><div class="wachstum-fuellung"></div></div>
-      <p>Aus Vertrieb, Marketing, Events und HR: Organisation, Koordination und Kundendaten</p>
+    <div class="kenntnis erscheint verzoegert-3">
+      <span class="icon">📊</span>
+      <h3>Data Skills</h3>
+      <ul class="tool-liste">
+        <li>Python</li>
+        <li>SQL</li>
+      </ul>
     </div>
   </div>
   <p class="unterzeile erscheint" style="text-align:center; color: var(--sand); margin-top: 1.6rem; font-size: 0.9rem;">
@@ -441,19 +445,7 @@
   }, { threshold: 0.15 });
   document.querySelectorAll(".erscheint").forEach((el) => beobachter.observe(el));
 
-  // 2) Kenntnis-Balken wachsen lassen, sobald sie sichtbar werden
-  const wachstumsBeobachter = new IntersectionObserver((eintraege) => {
-    eintraege.forEach((eintrag) => {
-      if (eintrag.isIntersecting) {
-        const fuellung = eintrag.target.querySelector(".wachstum-fuellung");
-        fuellung.style.width = eintrag.target.dataset.wert + "%";
-        wachstumsBeobachter.unobserve(eintrag.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  document.querySelectorAll(".kenntnis").forEach((el) => wachstumsBeobachter.observe(el));
-
-  // 3) Parallax: Die Dschungelblätter bewegen sich langsamer als der Inhalt
+  // 2) Parallax: Die Dschungelblätter bewegen sich langsamer als der Inhalt
   const blaetter = document.querySelectorAll(".blatt");
   window.addEventListener("scroll", () => {
     const y = window.scrollY;
