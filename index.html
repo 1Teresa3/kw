@@ -173,22 +173,6 @@
   .station ul { color: var(--sand); font-size: 0.92rem; padding-left: 1.2rem; }
   .station ul li { margin: 0.25rem 0; }
 
-  /* ===== Kakao-News ===== */
-  .news-liste { display: grid; gap: 1.2rem; }
-  .news-karte {
-    background: rgba(20, 83, 45, 0.45); border: 1px solid rgba(34,197,94,0.22);
-    border-radius: 16px; padding: 1.4rem 1.6rem;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .news-karte:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,0.4); }
-  .news-karte a { color: var(--creme); text-decoration: none; font-weight: 600; font-size: 1.02rem; }
-  .news-karte a:hover { color: var(--gold); }
-  .news-meta { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 0.5rem;
-    font-size: 0.82rem; color: var(--sand); }
-  .news-quelle { color: var(--blattgruen); font-weight: 700; }
-  .news-status { text-align: center; color: var(--sand); font-style: italic; padding: 2rem 0; }
-  .news-hinweis { text-align: center; margin-top: 2rem; font-size: 0.85rem; color: var(--sand); }
-
   /* ===== Kontakt ===== */
   .kontakt-box {
     text-align: center; background: rgba(20, 83, 45, 0.45);
@@ -265,7 +249,6 @@
   <a href="#kenntnisse">Kenntnisse</a>
   <a href="#erfahrung">Erfahrung</a>
   <a href="#ausbildung">Ausbildung</a>
-  <a href="#kakao-news">Kakao-News</a>
   <a href="#kontakt">Kontakt</a>
 </nav>
 
@@ -450,22 +433,6 @@
   </ul>
 </section>
 
-<!-- ==================== KAKAO-NEWS ==================== -->
-<section id="kakao-news">
-  <div class="abschnitt-titel erscheint">
-    <h2>Aktuelles zum Kakao-Markt</h2>
-  </div>
-  <div id="news-liste" class="news-liste">
-    <p class="news-status">Aktuelle Meldungen werden geladen …</p>
-  </div>
-  <p class="news-hinweis">
-    Dieser News-Bereich aktualisiert sich automatisch bei jedem Besuch. Er versammelt
-    Meldungen zum Rohstoff Kakao – Preise, Ernten, Handel und Anbauländer – von
-    etablierten Nachrichtenquellen, gebündelt über den Google-News-Feed. Klick auf eine
-    Meldung öffnet den Originalartikel beim jeweiligen Medium.
-  </p>
-</section>
-
 <!-- ==================== KONTAKT ==================== -->
 <section id="kontakt">
   <div class="kontakt-box erscheint">
@@ -504,85 +471,6 @@
       blatt.style.translate = "0 " + (y * tempo) + "px";
     });
   }, { passive: true });
-
-  // ===== Kakao-News-Feed (Rohstoff Kakao) =====
-  // Die Suche ist auf den Rohstoff zugeschnitten (Preis, Ernte, Handel, Börse,
-  // Plantagen). Meldungen zu Mode, Trendfarben o.Ä. werden zusätzlich im
-  // Code herausgefiltert, damit der Feed thematisch sauber bleibt.
-  async function ladeKakaoNews() {
-    const container = document.getElementById("news-liste");
-
-    // Themenwörter, die eine Meldung haben muss (im Titel oder Beschreibung)
-    const rohstoffWoerter =
-      /preis|preise|rohstoff|ernte|ernten|handel|händler|börse|börsen|plantage|plantagen|anbau|anbaugebiet|ghana|ivory|côte|kôte|elfenbeinküste|kakao(haltiger|-) ?butter|kakaobohnen|kakaomasse|erzeuger|marktpreis|waren|futures|terminbörse|lieferketten?|nachfrage|ernteausfall|wetter|klima|regenwald|bauern|farmer/i;
-
-    // Ausschluss: Mode, Kosmetik, Trendfarben, Food-Rezepte mit "Kakao" als Zutat
-    const ausschlussWoerter =
-      /trendfarbe|farb(?:e|trend)|mode|outfit|nagel|smink|kosmetik|lippen|herbst|winter|frühling|sommer|styling|schminke|rezept|backen|kuchen|cookie|mousse|trinkschokolade|weihnachts|ostern|geschenk/i;
-
-    const googleNewsRss =
-      "https://news.google.com/rss/search?q=" +
-      encodeURIComponent("kakao (rohstoff OR preis OR preise OR ernte OR handel OR börse OR plantagen OR kakaobohnen) when:30d") +
-      "&hl=de&gl=DE&ceid=DE:de";
-    const apiUrl =
-      "https://api.rss2json.com/v1/api.json?rss_url=" +
-      encodeURIComponent(googleNewsRss) +
-      "&count=15";
-
-    try {
-      const antwort = await fetch(apiUrl);
-      const daten = await antwort.json();
-
-      if (daten.status !== "ok" || !daten.items || daten.items.length === 0) {
-        container.innerHTML =
-          '<p class="news-status">Aktuell sind keine neuen Meldungen zum Kakao-Markt abrufbar.</p>';
-        return;
-      }
-
-      // Filter: Rohstoff-Thema muss vorkommen, Mode/Lebensmittel-Rezepte fliegen raus
-      const gefiltert = daten.items.filter((meldung) => {
-        const text = (meldung.title + " " + (meldung.description || "")).toLowerCase();
-        return rohstoffWoerter.test(text) && !ausschlussWoerter.test(text);
-      }).slice(0, 6);
-
-      if (gefiltert.length === 0) {
-        container.innerHTML =
-          '<p class="news-status">Aktuell sind keine neuen Meldungen zum Kakao-Markt abrufbar.</p>';
-        return;
-      }
-
-      container.innerHTML = "";
-      gefiltert.forEach((meldung) => {
-        // Google News packt die Originalquelle ans Ende des Titels: "Titel - Quelle"
-        let titel = meldung.title || "";
-        let quelle = "";
-        if (titel.includes(" - ")) {
-          const teile = titel.split(" - ");
-          quelle = teile.pop().trim();
-          titel = teile.join(" - ").trim();
-        }
-        const datum = new Date(meldung.pubDate).toLocaleDateString("de-DE", {
-          day: "numeric", month: "long", year: "numeric"
-        });
-
-        const karte = document.createElement("div");
-        karte.className = "news-karte erscheint sichtbar";
-        karte.innerHTML =
-          '<a href="' + meldung.link + '" target="_blank" rel="noopener">' + titel + "</a>" +
-          '<div class="news-meta">' +
-          (quelle ? '<span class="news-quelle">' + quelle + "</span>" : "") +
-          "<span>" + datum + "</span>" +
-          "</div>";
-        container.appendChild(karte);
-      });
-    } catch (fehler) {
-      container.innerHTML =
-        '<p class="news-status">Die Meldungen konnten gerade nicht geladen werden.<br>' +
-        "Bitte später erneut vorbeischauen.</p>";
-    }
-  }
-
-  ladeKakaoNews();
 </script>
 </body>
 </html>
